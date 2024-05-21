@@ -3,6 +3,7 @@ The frame display is driven by a list of DMA commands (we'll refer to this as a 
 ## Main display loop
 
 When running a scene such as the pre-game menus, the following loop is executed:
+The first 2 frames are blanked.
 
 start frame
 start dlist DMA
@@ -17,3 +18,5 @@ end frame
 When running the game itself a similar but more complex loop is executed.
 
 ## Start Frame
+
+startFrame() sends a GIF packet and waits for it to complete sending.
