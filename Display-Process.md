@@ -19,4 +19,27 @@ When running the game itself a similar but more complex loop is executed.
 
 ## Start Frame
 
-startFrame() sends a GIF packet and waits for it to complete sending.
+startFrame() sends a GIF packet via PATH 3 and waits for it to complete sending.
+The packet does the following:
+
+* Sets frame buffer 1 to 0xA0000 with width 
+1280, pixel format PSMCT16 and implied height 512.
+* Sets zBuffer to 0x1E0000, PSMZ16
+* Sets the scissor (0 -> 1279), (0 -> 511)
+* Sets the XY offset to (1408, 1792) or 1792 if the previous frame was odd.
+    * This centers the frame buffer in the primitive coordinate space.
+* Enables dither
+* Disables alpha blend control
+* Sets color clamping
+* Sets the RGB color
+* Sets Alpha test off
+* Clears the screen by using a set of 64 pixel 
+* wide sprites
+* Sets the FOG color
+* Sets the scissorY - possibly applies a letterbox effect
+
+Sends the packet via PATH 3 / GIF
+
+sceGsSyncPath(0, 0)
+
+
